@@ -50,10 +50,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->middleware('throttle:30,1')
         ->name('bulletin.pdf');
 
-    // Gestão de perfil padrão do Laravel Breeze
+    // Perfil: o utilizador pode ver e atualizar, mas não eliminar a conta
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
 require __DIR__.'/auth.php';

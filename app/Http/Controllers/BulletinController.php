@@ -145,7 +145,8 @@ class BulletinController extends Controller
             $moyenne >= 14 => 'Bien (Admis)',
             $moyenne >= 12 => 'Assez Bien (Admis)',
             $moyenne >= 10 => 'Passable (Admis)',
-            default => 'Rattrapage',
+            $moyenne >= 8 => 'Rattrapage',
+            default => 'Ajourné',
         };
 
         return compact(

@@ -64,7 +64,7 @@ class MatiereController extends Controller
     {
         $data = $this->validated($request, $matiere);
 
-        // Com notas ou absences ligadas, mudar filière ou nível deixaria os registos numa turma errada
+        // Com notas ligadas, mudar filière ou nível deixaria os registos numa turma errada
         $changeDeTurma = (int) $data['filiere_id'] !== (int) $matiere->filiere_id
             || (int) $data['niveau_id'] !== (int) $matiere->niveau_id;
 
@@ -72,7 +72,7 @@ class MatiereController extends Controller
             return back()
                 ->withInput()
                 ->withErrors([
-                    'filiere_id' => 'Impossible de changer la filière ou le niveau : des notes ou des absences sont liées à cette matière.',
+                    'filiere_id' => 'Impossible de changer la filière ou le niveau : des notes sont liées à cette matière.',
                 ]);
         }
 
@@ -117,10 +117,10 @@ class MatiereController extends Controller
             ->with('success', 'Matière supprimée.');
     }
 
-    // Uma matéria está em uso se tiver notas ou absences
+    // Uma matéria está em uso se tiver notas
     private function estUtilisee(Matiere $matiere): bool
     {
-        return $matiere->notes()->exists() || $matiere->absences()->exists();
+        return $matiere->notes()->exists();
     }
 
     // Normaliza e valida os campos partilhados entre store() e update()
